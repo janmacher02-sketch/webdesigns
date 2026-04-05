@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cinematic Sites Console — Transform any website into a cinematic experience with AI-generated animations, scroll-driven effects, and premium design.">
+  <title>Cinematic Sites Console — Web Creation Automation</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>🎬</text></svg>">
+</head>
+<body>
+
+<div class="app">
+  <!-- ═══════ LEFT SIDEBAR ═══════ -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M16 2L28 9V23L16 30L4 23V9L16 2Z" stroke="#c97b1a" stroke-width="1.5" fill="none"/>
+          <path d="M16 6L24 10.5V19.5L16 24L8 19.5V10.5L16 6Z" fill="#c97b1a" fill-opacity="0.15" stroke="#c97b1a" stroke-width="1"/>
+          <circle cx="16" cy="15" r="3" fill="#c97b1a"/>
+        </svg>
+      </div>
+      <div class="sidebar-brand">
+        <span class="sidebar-brand-name">CINEMATIC <span style="font-weight:400;color:var(--muted)">Console</span></span>
+        <span class="sidebar-brand-sub">The Command Centre for Web Agents</span>
+        <span class="sidebar-brand-sub">Created by <a href="#" class="sidebar-brand-link">Antigravity</a></span>
+      </div>
+    </div>
+
+    <!-- Agent List -->
+    <div class="agent-list" id="agent-list">
+      <!-- Rendered by JS -->
+    </div>
+
+    <!-- Sidebar Bottom -->
+    <div class="sidebar-bottom">
+      <div class="sidebar-nav-item" onclick="App.setView('flow')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        Skill Tree
+      </div>
+      <div class="sidebar-nav-item active" onclick="App.setView('flow')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Flows
+        <span class="sidebar-nav-badge">4</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═══════ MAIN CONTENT ═══════ -->
+  <main class="main-content">
+    <!-- Top Bar -->
+    <div class="main-topbar">
+      <div class="topbar-left">
+        <button class="topbar-back-btn" onclick="App.setView('flow')">‹</button>
+        <span class="topbar-title">Back to Graph</span>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          Search
+          <span class="topbar-search-shortcut">/</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flow Area -->
+    <div class="flow-area">
+      <div class="flow-bg"></div>
+
+      <!-- Flow Header -->
+      <div class="flow-header">
+        <div class="flow-brand">
+          <div class="flow-brand-icon">🎬</div>
+          <div class="flow-brand-text">
+            <h1>CINEMATIC <span style="font-weight:300;opacity:0.5">Flows</span></h1>
+            <p>The command center for web agents</p>
+          </div>
+        </div>
+        <p class="flow-subtitle">© Created by Antigravity. Learn more at <a href="#" style="color:var(--accent)">Antigravity</a></p>
+
+        <div class="flow-nav-btns">
+          <button class="flow-nav-btn icon-btn" data-view="flow" onclick="App.setView('flow')">»</button>
+          <button class="flow-nav-btn" data-view="flow" onclick="App.setView('flow')">Back to Graph</button>
+          <button class="flow-nav-btn play-btn" id="play-btn" onclick="App.togglePlay()">▶ Play</button>
+          <button class="flow-nav-btn" data-view="modules" onclick="App.setView('modules')">Browse Modules</button>
+          <button class="flow-nav-btn ds-btn" data-view="designsystem" onclick="App.setView('designsystem')">🎨 Design System</button>
+        </div>
+      </div>
+
+      <!-- Flow Graph — includes Agent node -->
+      <div class="flow-graph-container">
+        <div class="flow-graph" id="flow-graph">
+          <!-- Rendered by JS including Agent node -->
+        </div>
+      </div>
+
+      <!-- Questionnaire (initial form) -->
+      <div class="questionnaire" id="questionnaire">
+        <div class="questionnaire-card">
+          <h2>🎬 New Cinematic Site Project</h2>
+          <p>Tell us about the business and we'll build a premium website with cinematic effects.</p>
+
+          <div class="form-group">
+            <label class="form-label" for="q-business-name">Business Name *</label>
+            <input type="text" class="form-input" id="q-business-name" placeholder="e.g. Ichiraku Ramen">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="q-business-url">Existing Website URL (optional)</label>
+            <input type="text" class="form-input" id="q-business-url" placeholder="https://example.com">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="q-industry">Industry / Business Type *</label>
+            <select class="form-select" id="q-industry">
+              <option value="">Select industry...</option>
+              <option value="restaurant">🍜 Restaurant / Food & Beverage</option>
+              <option value="salon">💇 Salon / Spa / Beauty</option>
+              <option value="fitness">💪 Fitness / Gym / Sports</option>
+              <option value="real-estate">🏠 Real Estate / Property</option>
+              <option value="ecommerce">🛒 E-commerce / Online Store</option>
+              <option value="agency">🎨 Creative Agency / Studio</option>
+              <option value="other">📦 Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Design Mood *</label>
+            <div class="form-radio-group">
+              <div class="form-radio-card selected" data-mood="dark">
+                <input type="radio" name="mood" value="dark" checked>
+                <div class="radio-emoji">🌙</div>
+                <div class="radio-label">Dark & Cinematic</div>
+              </div>
+              <div class="form-radio-card" data-mood="light">
+                <input type="radio" name="mood" value="light">
+                <div class="radio-emoji">☀️</div>
+                <div class="radio-label">Light & Clean</div>
+              </div>
+              <div class="form-radio-card" data-mood="mixed">
+                <input type="radio" name="mood" value="mixed">
+                <div class="radio-emoji">🌓</div>
+                <div class="radio-label">Mixed / Vibrant</div>
+              </div>
+            </div>
+          </div>
+
+          <button class="form-submit-btn" onclick="App.submitQuestionnaire()">
+            🚀 Start Building — 4 Steps. One Command. Any Business.
+          </button>
+        </div>
+      </div>
+
+      <!-- SKILL.md Viewer -->
+      <div class="skill-viewer hidden">
+        <div class="skill-card">
+          <div class="skill-card-header">
+            <div class="skill-card-badge">AGENT</div>
+            <button class="skill-toggle-btn" onclick="App.toggleSkill()">Show SKILL.md</button>
+          </div>
+          <div class="skill-card-title">
+            <h2 id="skill-title">Cinematic Sites Agent</h2>
+            <p id="skill-description">Transform any website into a cinematic experience — brand analysis, AI-generated 3D hero animations, scroll-driven effects, and deployment. Four steps, one command.</p>
+          </div>
+          <div class="skill-card-meta" id="skill-meta">4 skills in flow</div>
+          
+          <!-- Command Box -->
+          <div class="skill-command-box">/cinematic-sites https://example.com</div>
+
+          <!-- Expandable SKILL.md Content -->
+          <div class="skill-card-content" id="skill-content-wrapper">
+            <div class="skill-md-body" id="skill-content">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Recommendation Panel -->
+        <div class="recommendation-panel" id="recommendation-panel">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Module Browser -->
+      <div class="module-browser" id="module-browser">
+        <div class="module-browser-header">
+          <h2>📦 Cinematic Modules Library</h2>
+          <p>30 cinematic website modules. Click to select (max 4). Each module is a standalone effect you can preview.</p>
+        </div>
+        <div id="module-browser-content">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Design System Panel (UI/UX Pro Max) -->
+      <div class="design-system-panel hidden" id="design-system-panel">
+        <div id="design-system-content">
+          <!-- Rendered by DesignEngine -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ═══════ RIGHT PANEL (AGENT KIT) ═══════ -->
+  <aside class="right-panel">
+    <div class="right-panel-header">
+      <span class="right-panel-header-title">Agent Kit</span>
+      <button class="right-panel-collapse-btn">—</button>
+    </div>
+    <div class="right-panel-content">
+      <div class="kit-card">
+        <div class="kit-card-header">
+          <div class="kit-card-icon">🎬</div>
+          <h3 class="kit-card-title">Cinematic Sites</h3>
+        </div>
+        <p class="kit-card-description">
+          Transform any website into a cinematic experience with AI-generated 3D hero animations, scroll-driven effects, and premium design — then deploy live.
+        </p>
+
+        <div class="kit-skills-label">SKILLS INCLUDED:</div>
+        <div class="kit-skills-tags">
+          <span class="kit-skill-tag" onclick="App.onStepClick(1)">Brand Analysis</span>
+          <span class="kit-skill-tag" onclick="App.onStepClick(2)">Scene Generation</span>
+          <span class="kit-skill-tag" onclick="App.onStepClick(3)">Website Build</span>
+          <span class="kit-skill-tag" onclick="App.onStepClick(4)">Deploy to Vercel</span>
+        </div>
+
+        <!-- Flow Mini Preview -->
+        <div class="kit-flow-preview" id="kit-flow-preview">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ═══════ FLOATING CHAT WINDOW (Telegram-style) ═══════ -->
+<div class="chat-window" id="chat-window">
+  <!-- Window Title Bar -->
+  <div class="chat-titlebar" id="chat-titlebar">
+    <div class="chat-titlebar-left">
+      <div class="chat-avatar-small">🤖</div>
+      <div class="chat-titlebar-info">
+        <span class="chat-titlebar-name">ROBO</span>
+        <span class="chat-titlebar-status">bot</span>
+      </div>
+    </div>
+    <div class="chat-titlebar-actions">
+      <button class="chat-titlebar-btn" title="Search">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+      <button class="chat-titlebar-btn" title="Copy">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      </button>
+      <button class="chat-titlebar-btn" title="Menu">⋮</button>
+      <div class="chat-window-controls">
+        <button class="chat-win-btn minimize" onclick="App.minimizeChat()">—</button>
+        <button class="chat-win-btn maximize" onclick="App.maximizeChat()">□</button>
+        <button class="chat-win-btn close" onclick="App.toggleChat()">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div class="chat-messages" id="chat-messages">
+    <!-- Rendered by JS -->
+  </div>
+
+  <!-- Input Area -->
+  <div class="chat-input-area">
+    <button class="chat-menu-btn">Menu</button>
+    <div class="chat-input-wrapper">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+      <input type="text" class="chat-input" id="chat-input" placeholder="Write a message...">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+    </div>
+    <button class="chat-send-btn" onclick="App.sendMessage()">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- Floating Chat Toggle Button -->
+<button class="chat-fab" id="chat-fab" onclick="App.toggleChat()">
+  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+</button>
+
+<script src="js/design-engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

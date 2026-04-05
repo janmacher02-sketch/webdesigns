@@ -1,0 +1,16 @@
+Dokazal bys mi postavit tuhle aplikaci na tvorbu modernich webu ? udelal jsem ti z obrazku step by step jak ta app funguje, chci abys vytvoril presnou repliku pro nasi appku, cokoliv potrebujes dej vedet, cilem je delat webove stranky/navrhy obchodum co maji stary web nebo nemaji zadny
+tady dole mas par priloh k danemu projektu, nevymyslej zadny funkce co budou "fake" vsechno by melo fungovat, do appky pridej ty komponenty z repa, kazdy step bude mit "skills.md" jak je videt na obrazku 
+https://notebooklm.google.com/notebook/fcaa131c-a0a8-401d-8eaf-2f117ad5c670
+Tady jsou k tomu ty html efekty
+I'm giving you a toolkit called Cinematic Site Modules. Get the files with:
+
+git clone https://github.com/robonuggets/cinematic-site-components.git
+
+Read the README. Then:
+
+1. Open index.html so I can browse the 30 modules
+
+2. Ask me what kind of website I'm building (business type, mood, dark/light)
+
+3. Recommend which 2-3 modules would work best together and why
+https://ai.google.dev/gemini-api/docs/image-generation
